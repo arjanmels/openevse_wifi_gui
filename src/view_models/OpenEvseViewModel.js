@@ -135,11 +135,11 @@ function OpenEvseViewModel(baseEndpoint, configViewModel, statusViewModel) {
   });
 
   self.isDisabled = ko.pureComputed(function () {
-    return 255 === self.status.state();
+    return [253, 255].indexOf(self.status.state()) !== -1;
   });
 
   self.isPaused = ko.pureComputed(function () {
-    return [254, 255].indexOf(self.status.state()) !== -1;
+    return [253, 254, 255].indexOf(self.status.state()) !== -1;
   });
 
   // helper to select an appropriate value for time limit
@@ -468,9 +468,9 @@ function OpenEvseViewModel(baseEndpoint, configViewModel, statusViewModel) {
     }
 
     var currentState = self.status.state();
-    if(("disable" === action && 255 === currentState) ||
+    if(("disable" === action && (255 === currentState || 253 === currentState)) ||
        ("sleep" === action && 254 === currentState) ||
-       ("enable" === action && currentState < 254))
+       ("enable" === action && currentState < 253))
     {
       // nothing to do
       return;

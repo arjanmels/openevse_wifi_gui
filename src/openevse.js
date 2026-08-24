@@ -51,8 +51,9 @@ function OpenEVSE(endpoint)
     9: "gfci self-test failure",
     10: "over temperature",
     11: "over current",
+    253: "disabled (connected)",
     254: "sleeping",
-    255: "disabled"
+    255: "disabled (disconnected)"
   };
   self._lcd_colors = ["off", "red", "green", "yellow", "blue", "violet", "teal", "white"];
   self._status_functions = {"disable":"FD", "enable":"FE", "sleep":"FS"};

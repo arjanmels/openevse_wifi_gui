@@ -117,11 +117,14 @@ function StatusViewModel(baseEndpoint) {
       case 11:
         estate = "Over Current";
         break;
+      case 253:
+        estate = "Disabled (Connected)";
+        break;
       case 254:
         estate = "Waiting";
         break;
       case 255:
-        estate = "Disabled";
+        estate = "Disabled (Disconnected)";
         break;
       default:
         estate = "Invalid";
